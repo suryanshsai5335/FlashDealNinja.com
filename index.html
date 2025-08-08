@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limited-Time Offer!</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        .product-image {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .price {
+            font-size: 36px;
+            color: #e63946;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .original-price {
+            font-size: 20px;
+            color: #999;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+        .timer {
+            font-size: 24px;
+            background: #333;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 20px 0;
+        }
+        .buy-button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .buy-button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔥 Limited-Time Offer! 🔥</h1>
+        <img src="YOUR_PRODUCT_IMAGE_URL" class="product-image" alt="Product">
+        <h2>Your Awesome Product</h2>
+        <p>Don't miss this exclusive deal! Offer expires soon:</p>
+        
+        <div class="timer" id="countdown">02:30:24</div>
+        
+        <div class="price">
+            ₹99 <span class="original-price">₹1299</span>
+        </div>
+        
+        <button class="buy-button" onclick="redirectToRazorpay()">Buy Now</button>
+    </div>
+
+    <script>
+        // Timer Logic (auto-resets when expired)
+        function updateTimer() {
+            let timer = document.getElementById('countdown');
+            let timeParts = timer.textContent.split(':');
+            let hours = parseInt(timeParts[0]);
+            let minutes = parseInt(timeParts[1]);
+            let seconds = parseInt(timeParts[2]);
+            
+            if (seconds > 0) {
+                seconds--;
+            } else {
+                if (minutes > 0) {
+                    minutes--;
+                    seconds = 59;
+                } else {
+                    if (hours > 0) {
+                        hours--;
+                        minutes = 59;
+                        seconds = 59;
+                    } else {
+                        // Reset timer when expired
+                        hours = 2;
+                        minutes = 30;
+                        seconds = 24;
+                    }
+                }
+            }
+            
+            timer.textContent = 
+                `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        setInterval(updateTimer, 1000);
+        
+        // Redirect to Razorpay
+        function redirectToRazorpay() {
+            window.location.href = "YOUR_RAZORPAY_PAYMENT_LINK";
+        }
+    </script>
+</body>
+</html>
